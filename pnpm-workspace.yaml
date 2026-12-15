@@ -1,0 +1,41 @@
+packages:
+  - "apps/*"
+  - "agents/*"
+  - "workers/*"
+  - "packages/*"
+  - "site"
+minimumReleaseAgeExclude:
+  - "@turbo/darwin-64@2.11.11"
+  - "@turbo/darwin-arm64@2.11.11"
+  - "@turbo/linux-64@2.11.11"
+  - "@turbo/linux-arm64@2.11.11"
+  - "@turbo/windows-64@2.11.11"
+  - "@turbo/windows-arm64@2.11.11"
+  - prettier@3.10.1
+  - turbo@2.11.11
+  - "@langchain/core@1.4.0"
+  - "@langchain/openai@1.8.4"
+  - langchain@1.6.5
+  - bullmq@6.7.5
+  - "@better-auth/core@1.7.22"
+  - "@better-auth/drizzle-adapter@1.7.22"
+  - "@better-auth/kysely-adapter@1.7.22"
+  - "@better-auth/memory-adapter@1.7.22"
+  - "@better-auth/mongo-adapter@1.7.22"
+  - "@better-auth/prisma-adapter@1.7.22"
+  - "@better-auth/telemetry@1.7.22"
+  - "@hono/node-server@2.1.8"
+  - better-auth@1.7.22
+allowBuilds:
+  "@embedded-postgres/darwin-arm64": true
+  "@embedded-postgres/darwin-x64": true
+  "@embedded-postgres/linux-arm": true
+  "@embedded-postgres/linux-arm64": true
+  "@embedded-postgres/linux-ia32": true
+  "@embedded-postgres/linux-ppc64": true
+  "@embedded-postgres/linux-x64": true
+  "@embedded-postgres/windows-x64": true
+  esbuild: true
+  "@prisma/engines": true
+  prisma: true
+  msgpackr-extract: true

@@ -1,0 +1,40 @@
+# Local development services. App processes run on the host with `pnpm dev` / `pnpm workers`.
+name: pressloom
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: pressloom
+      POSTGRES_PASSWORD: pressloom
+      POSTGRES_DB: pressloom
+    ports:
+      # Host port 5433: avoids clashing with a native PostgreSQL on 5432.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infrastructure/docker/postgres/init.sql:/docker-entrypoint-initdb.d/00-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pressloom -d pressloom"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7.4-alpine
+    # BullMQ requires noeviction; AOF so queued jobs survive restarts.
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports:
+      # Host port 6380: avoids clashing with other local Redis instances (e.g. WSL) on 6379.
+      - "127.0.0.1:6380:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres-data:
+  redis-data:

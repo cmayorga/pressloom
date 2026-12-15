@@ -1,0 +1,36 @@
+{
+  "name": "@pressloom/worker-dispatcher",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run --exclude \"**/*.int.test.ts\"",
+    "workers": "tsx src/main.ts",
+    "test:int": "vitest run src/outbox.int.test.ts src/budget.int.test.ts src/images.int.test.ts src/publisher.int.test.ts src/social.int.test.ts",
+    "generate": "tsx src/generate-once.ts",
+    "images": "tsx src/images-once.ts"
+  },
+  "dependencies": {
+    "@pressloom/agent-generator": "workspace:*",
+    "@pressloom/config": "workspace:*",
+    "@pressloom/content": "workspace:*",
+    "@pressloom/database": "workspace:*",
+    "@pressloom/editorial-engine": "workspace:*",
+    "@pressloom/jobs": "workspace:*",
+    "@pressloom/media": "workspace:*",
+    "@pressloom/model-router": "workspace:*",
+    "@pressloom/observability": "workspace:*",
+    "@pressloom/site": "workspace:*",
+    "@pressloom/social": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5",
+    "tsx": "4.23.15"
+  }
+}

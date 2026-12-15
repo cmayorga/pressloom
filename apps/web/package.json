@@ -1,0 +1,41 @@
+{
+  "name": "@pressloom/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@fontsource/anton": "5.3.0",
+    "@fontsource/playfair-display": "5.3.0",
+    "@pressloom/agent-generator": "workspace:*",
+    "@pressloom/auth": "workspace:*",
+    "@pressloom/config": "workspace:*",
+    "@pressloom/content": "workspace:*",
+    "@pressloom/database": "workspace:*",
+    "@pressloom/editorial-engine": "workspace:*",
+    "@pressloom/jobs": "workspace:*",
+    "@pressloom/media": "workspace:*",
+    "@pressloom/model-router": "workspace:*",
+    "@pressloom/site": "workspace:*",
+    "@pressloom/social": "workspace:*",
+    "better-auth": "1.7.22",
+    "dotenv": "18.0.10",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "sharp": "0.35.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@pressloom/agent-generator",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run --exclude \"**/*.int.test.ts\"",
+    "test:int": "vitest run src/run.int.test.ts"
+  },
+  "dependencies": {
+    "@langchain/core": "1.4.0",
+    "@langchain/langgraph": "1.7.5",
+    "@pressloom/config": "workspace:*",
+    "@pressloom/database": "workspace:*",
+    "@pressloom/editorial-engine": "workspace:*",
+    "@pressloom/model-router": "workspace:*",
+    "@pressloom/observability": "workspace:*",
+    "@pressloom/site": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "tsx": "4.23.15"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "pressloom",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "db:generate": "turbo run db:generate",
+    "db:migrate": "turbo run db:migrate",
+    "db:seed": "turbo run db:seed",
+    "workers": "turbo run workers",
+    "services:up": "docker compose up -d --wait",
+    "services:down": "docker compose down",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:int": "pnpm db:test:prepare && pnpm -r --workspace-concurrency=1 --if-present test:int",
+    "api": "pnpm --filter @pressloom/api dev",
+    "db:test:prepare": "pnpm --filter @pressloom/database db:test:prepare",
+    "db:seed:demo": "pnpm --filter @pressloom/editorial-engine seed:demo",
+    "web": "pnpm --filter @pressloom/web dev",
+    "generate": "pnpm --filter @pressloom/worker-dispatcher generate",
+    "images": "pnpm --filter @pressloom/worker-dispatcher images --",
+    "editor:create": "pnpm --filter @pressloom/auth editor:create --",
+    "social:check": "pnpm --filter @pressloom/social check",
+    "services:embedded": "tsx infrastructure/dev/postgres.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.2",
+    "embedded-postgres": "17.12.0-beta.19",
+    "eslint": "10.14.0",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "turbo": "2.11.11",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.2",
+    "vitest": "5.1.0"
+  },
+  "license": "MIT",
+  "description": "Autonomous news sites: AI writes, a human editor decides, ads pay."
+}
