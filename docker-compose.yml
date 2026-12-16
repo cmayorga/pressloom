@@ -6,7 +6,8 @@ services:
     image: postgres:17-alpine
     environment:
       POSTGRES_USER: pressloom
-      POSTGRES_PASSWORD: pressloom
+      # Development only: no password, and the port is published on 127.0.0.1 alone.
+      POSTGRES_HOST_AUTH_METHOD: trust
       POSTGRES_DB: pressloom
     ports:
       # Host port 5433: avoids clashing with a native PostgreSQL on 5432.

@@ -13,18 +13,17 @@ jobs:
         image: postgres:17-alpine
         env:
           POSTGRES_USER: pressloom
-          POSTGRES_PASSWORD: pressloom
+          POSTGRES_HOST_AUTH_METHOD: trust
           POSTGRES_DB: pressloom
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U pressloom" --health-interval 5s --health-timeout 3s --health-retries 20
     env:
-      DATABASE_URL: postgresql://pressloom:pressloom@127.0.0.1:5432/pressloom
-      TEST_DATABASE_URL: postgresql://pressloom:pressloom@127.0.0.1:5432/pressloom_test
+      DATABASE_URL: postgresql://pressloom@127.0.0.1:5432/pressloom
+      TEST_DATABASE_URL: postgresql://pressloom@127.0.0.1:5432/pressloom_test
       # Job queues on PostgreSQL: CI needs no Redis.
       QUEUE_DRIVER: postgres
       LANGSMITH_TRACING: "false"
-      BETTER_AUTH_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
       BETTER_AUTH_URL: http://localhost:4000
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +32,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
+      - name: Generate a throwaway auth secret for this run
+        run: echo "BETTER_AUTH_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
       - run: pnpm lint
@@ -42,7 +43,7 @@ jobs:
         run: pnpm --filter @pressloom/database exec prisma migrate deploy
       - name: Integration tests (test DB, queues, editorial engine, content, workers, API)
         run: |
-          PGPASSWORD=pressloom psql -h 127.0.0.1 -U pressloom -d pressloom -c "CREATE DATABASE pressloom_test"
+          psql -h 127.0.0.1 -U pressloom -d pressloom -c "CREATE DATABASE pressloom_test"
           pnpm test:int
       - name: Web production build
         run: pnpm --filter @pressloom/web build

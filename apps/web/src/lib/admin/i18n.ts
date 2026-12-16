@@ -16,8 +16,8 @@ const en = {
   login: {
     title: "Sign in",
     lead: "Editors only. Accounts are created with",
-    email: "Email",
-    password: "Password",
+    emailLabel: "Email",
+    passwordLabel: "Password",
     submit: "Sign in",
     pending: "Signing in…",
     invalid: "Invalid email or password.",
@@ -268,8 +268,8 @@ const es: AdminDict = {
   login: {
     title: "Entrar",
     lead: "Solo editores. Las cuentas se crean con",
-    email: "Correo",
-    password: "Contraseña",
+    emailLabel: "Correo",
+    passwordLabel: "Contraseña",
     submit: "Entrar",
     pending: "Entrando…",
     invalid: "Correo o contraseña no válidos.",

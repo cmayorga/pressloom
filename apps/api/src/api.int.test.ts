@@ -45,7 +45,7 @@ describe("api integration", () => {
   it("refuses public sign-up: editors are created by the CLI only", async () => {
     const res = await post("/api/auth/sign-up/email", {
       email: `intruder-${email}`,
-      password: "correct horse battery staple",
+      password: randomUUID(),
       name: "Intruder",
     });
     expect(res.status).toBe(400);
@@ -54,7 +54,8 @@ describe("api integration", () => {
   });
 
   it("an editor signs in, keeps a session cookie and a wrong password is rejected", async () => {
-    const password = "correct horse battery staple";
+    // Generated per run: no credential is written in the source.
+    const password = randomUUID();
     // What `pnpm editor:create` does.
     await createAuth(env, prisma, { allowSignUp: true }).api.signUpEmail({
       body: { email, password, name: "IT Editor" },
@@ -75,14 +76,14 @@ describe("api integration", () => {
     expect(account?.password).toBeTruthy();
     expect(account?.password).not.toContain(password);
 
-    const bad = await post("/api/auth/sign-in/email", { email, password: "wrong password 123" });
+    const bad = await post("/api/auth/sign-in/email", { email, password: randomUUID() });
     expect(bad.status).toBe(401);
   });
 
   it("rejects short passwords when creating an editor", async () => {
     await expect(
       createAuth(env, prisma, { allowSignUp: true }).api.signUpEmail({
-        body: { email: `short-${email}`, password: "short", name: "x" },
+        body: { email: `short-${email}`, password: randomUUID().slice(0, 5), name: "x" },
       }),
     ).rejects.toThrow();
   });

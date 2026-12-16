@@ -4,8 +4,8 @@ import { useActionState } from "react";
 import { signInAction, type SignInState } from "@/app/admin/actions";
 
 export interface LoginLabels {
-  email: string;
-  password: string;
+  emailLabel: string;
+  passwordLabel: string;
   submit: string;
   pending: string;
 }
@@ -15,9 +15,9 @@ export function LoginForm({ labels: ui }: { labels: LoginLabels }) {
   return (
     <form action={action}>
       {state.error && <p className="notice error">{state.error}</p>}
-      <label htmlFor="email">{ui.email}</label>
+      <label htmlFor="email">{ui.emailLabel}</label>
       <input id="email" name="email" type="email" autoComplete="username" required />
-      <label htmlFor="password">{ui.password}</label>
+      <label htmlFor="password">{ui.passwordLabel}</label>
       <input
         id="password"
         name="password"
